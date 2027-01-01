@@ -259,3 +259,25 @@ footer {
 #searchInput:focus {
     outline: 2px solid #4f46e5;
 }
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    background-color: #1e293b;
+    padding: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #818cf8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
