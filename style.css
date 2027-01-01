@@ -1,0 +1,261 @@
+/* General Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    text-align: center;
+}
+
+/* Header */
+
+header {
+    background-color: #0f172a;
+    color: white;
+    padding: 35px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+    color: #cbd5e1;
+}
+
+/* Main Section */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* Welcome Section */
+
+.welcome {
+    padding: 40px 0;
+}
+
+.welcome h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    font-size: 17px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Button */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+/* Welcome Message */
+
+#message {
+    margin-top: 20px;
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Announcement Section */
+
+.announcement-section {
+    margin-top: 30px;
+}
+
+.announcement-section h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+/* Announcement Container */
+
+#announcements {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* Individual Cards */
+
+.card {
+    background-color: white;
+    width: 320px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    border-top: 4px solid #2563eb;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card small {
+    color: #64748b;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background-color: #0f172a;
+    color: white;
+    padding: 20px;
+    margin-top: 60px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+}
+/* Announcement Form */
+
+#announcementForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Input Fields */
+
+#announcementForm input,
+#announcementForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+/* Input Selection Effect */
+
+#announcementForm input:focus,
+#announcementForm textarea:focus {
+    outline: 2px solid #4f46e5;
+    border-color: #4f46e5;
+}
+
+/* Description Box */
+
+#announcementForm textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* Submit Button */
+
+#announcementForm button {
+    background-color: #4f46e5;
+    font-weight: bold;
+}
+
+#announcementForm button:hover {
+    background-color: #3730a3;
+}
+.delete-btn {
+    display: block;
+    background-color: #dc2626;
+    color: white;
+    padding: 9px 18px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+.edit-btn {
+    display: inline-block;
+    background-color: #16a34a;
+    padding: 9px 18px;
+    margin-top: 20px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.edit-btn:hover {
+    background-color: #15803d;
+}
+
+.delete-btn {
+    display: inline-block;
+}
+#searchInput {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+    margin: 30px auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#searchInput:focus {
+    outline: 2px solid #4f46e5;
+}

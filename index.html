@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusConnect</h1>
+        <p>Your Campus, One Platform</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Welcome to CampusConnect!</h2>
+
+            <p>Stay updated with everything happening on campus.</p>
+
+            <button onclick="showMessage()">
+                Get Started
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="announcement-section">
+
+            <h2>Campus Announcements</h2>
+<form id="announcementForm">
+
+    <input
+        type="text"
+        id="title"
+        placeholder="Announcement Title"
+        required
+    >
+
+    <textarea
+        id="description"
+        placeholder="Enter Description"
+        required
+    ></textarea>
+
+    <input
+        type="date"
+        id="date"
+        required
+    >
+
+    <button type="submit">
+        + Add Announcement
+    </button>
+
+</form>
+<input
+    type="search"
+    id="searchInput"
+    placeholder="Search announcements..."
+>
+            <div id="announcements"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2027 CampusConnect. Made for Students.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
