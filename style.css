@@ -281,3 +281,12 @@ nav a:hover {
 html {
     scroll-behavior: smooth;
 }
+.card {
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #4f46e5;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
