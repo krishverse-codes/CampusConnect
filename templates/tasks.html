@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks | CampusConnect</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Tasks</h1>
+        <p>Manage your assignments and deadlines</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/tasks">My Tasks</a>
+        <a href="/auth">My Account</a>
+    </nav>
+
+    <main>
+
+        <div class="task-stats">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+        </div>
+
+        <form id="taskForm">
+
+            <input type="text" id="taskTitle"
+                placeholder="Enter task name" required>
+
+            <input type="date" id="taskDeadline" required>
+
+            <button type="submit">+ Add Task</button>
+
+        </form>
+
+        <p id="taskMessage" role="status"></p>
+
+        <h2>Your Tasks</h2>
+
+        <div id="taskList"></div>
+
+    </main>
+
+    <script src="/static/tasks.js"></script>
+
+</body>
+
+</html>

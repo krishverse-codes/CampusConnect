@@ -7,6 +7,7 @@ import secrets
 import click
 
 from pathlib import Path
+from datetime import date
 
 
 # =====================================
@@ -54,11 +55,13 @@ def init_db():
     db = get_db()
 
     db.execute("""
-        CREATE TABLE IF NOT EXISTS announcements (
+        CREATE TABLE IF NOT EXISTS tasks (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
             title TEXT NOT NULL,
-            description TEXT NOT NULL,
-            date TEXT NOT NULL
+            deadline TEXT NOT NULL,
+            completed INTEGER NOT NULL DEFAULT 0,
+            FOREIGN KEY (user_id) REFERENCES users(id)
         )
     """)
 
@@ -471,6 +474,148 @@ def make_admin(email):
         raise click.ClickException("User not found.")
 
     click.echo("Admin account updated successfully!")
+
+# =====================================
+# GET AND ADD PERSONAL TASKS
+# =====================================
+
+@app.route("/api/tasks", methods=["GET", "POST"])
+def manage_tasks():
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"error": "Please login first"}), 401
+
+    db = get_db()
+
+    # GET - Retrieve personal tasks
+
+    if request.method == "GET":
+
+        rows = db.execute(
+            """
+            SELECT id, title, deadline, completed
+            FROM tasks
+            WHERE user_id = ?
+            ORDER BY completed, deadline
+            """,
+            (user_id,)
+        ).fetchall()
+
+        return jsonify([dict(row) for row in rows])
+
+    # POST - Create a task
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid data"}), 400
+
+    title = data.get("title")
+    deadline = data.get("deadline")
+
+    if not isinstance(title, str) or not title.strip():
+        return jsonify({"error": "Task title is required"}), 400
+
+    if not isinstance(deadline, str):
+        return jsonify({"error": "Deadline is required"}), 400
+
+    try:
+        deadline = date.fromisoformat(deadline).isoformat()
+    except ValueError:
+        return jsonify({"error": "Invalid deadline"}), 400
+
+    cursor = db.execute(
+        """
+        INSERT INTO tasks (user_id, title, deadline)
+        VALUES (?, ?, ?)
+        """,
+        (user_id, title.strip(), deadline)
+    )
+
+    db.commit()
+
+    return jsonify({
+        "id": cursor.lastrowid,
+        "title": title.strip(),
+        "deadline": deadline,
+        "completed": 0
+    }), 201
+
+
+# =====================================
+# MARK TASK AS COMPLETE OR PENDING
+# =====================================
+
+@app.route("/api/tasks/<int:task_id>", methods=["PATCH"])
+def update_task(task_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"error": "Please login first"}), 401
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid data"}), 400
+
+    completed = data.get("completed")
+
+    if not isinstance(completed, bool):
+        return jsonify({"error": "Invalid task status"}), 400
+
+    db = get_db()
+
+    cursor = db.execute(
+        """
+        UPDATE tasks
+        SET completed = ?
+        WHERE id = ? AND user_id = ?
+        """,
+        (int(completed), task_id, user_id)
+    )
+
+    db.commit()
+
+    if cursor.rowcount == 0:
+        return jsonify({"error": "Task not found"}), 404
+
+    return jsonify({"message": "Task updated successfully"})
+
+
+# =====================================
+# DELETE PERSONAL TASK
+# =====================================
+
+@app.route("/api/tasks/<int:task_id>", methods=["DELETE"])
+def delete_task(task_id):
+
+    user_id = session.get("user_id")
+
+    if user_id is None:
+        return jsonify({"error": "Please login first"}), 401
+
+    db = get_db()
+
+    cursor = db.execute(
+        """
+        DELETE FROM tasks
+        WHERE id = ? AND user_id = ?
+        """,
+        (task_id, user_id)
+    )
+
+    db.commit()
+
+    if cursor.rowcount == 0:
+        return jsonify({"error": "Task not found"}), 404
+
+    return jsonify({"message": "Task deleted successfully"})
+@app.route("/tasks")
+def tasks_page():
+    return render_template("tasks.html")
 
 if __name__ == "__main__":
     app.run(debug=True)
