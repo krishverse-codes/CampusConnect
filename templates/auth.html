@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect Account</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>CampusConnect</h1>
+        <p>Your Campus Account</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/auth">My Account</a>
+    </nav>
+
+    <main>
+
+        <p id="authMessage" role="status"></p>
+
+        <div class="auth-grid" id="authForms">
+
+            <form id="loginForm" class="auth-form">
+
+                <h2>Student Login</h2>
+
+                <input type="email" name="email"
+                    placeholder="Email Address" required>
+
+                <input type="password" name="password"
+                    placeholder="Password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <form id="registerForm" class="auth-form">
+
+                <h2>Create Account</h2>
+
+                <input type="text" name="name"
+                    placeholder="Full Name" required>
+
+                <input type="email" name="email"
+                    placeholder="Email Address" required>
+
+                <input type="password" name="password"
+                    placeholder="Password"
+                    minlength="8" maxlength="128" required>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </div>
+
+        <section id="accountPanel" class="auth-form" hidden>
+
+            <h2 id="studentName"></h2>
+
+            <p id="studentEmail"></p>
+
+            <a href="/">Go to Dashboard</a>
+
+            <button id="logoutButton">Logout</button>
+
+        </section>
+
+    </main>
+
+    <script src="/static/auth.js"></script>
+
+</body>
+
+</html>
